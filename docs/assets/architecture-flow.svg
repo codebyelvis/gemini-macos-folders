@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="GeminiFolders Dual-Channel Architecture Flow">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="960" height="470" rx="16" fill="url(#canvasBg)" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="36" class="sans" font-size="16" font-weight="700" fill="#f8fafc">On-Demand Dual-Channel Architecture (Zero Background Polling)</text>
+  <text x="932" y="36" text-anchor="end" class="mono" font-size="11" fill="#64748b">macOS 15+ · Swift 6 · 0 Dependencies</text>
+
+  <!-- COLUMN 1: Native Gemini.app -->
+  <g transform="translate(24, 58)">
+    <rect width="276" height="334" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="16" y="26" class="sans" font-size="13" font-weight="700" fill="#93c5fd">Native Gemini.app</text>
+    <text x="16" y="42" class="mono" font-size="10" fill="#64748b">com.google.GeminiMacOS (Swift/AppKit)</text>
+
+    <!-- Box 1: AXMainWindow -->
+    <rect x="14" y="56" width="248" height="84" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-opacity="0.5"/>
+    <text x="24" y="75" class="sans" font-size="11.5" font-weight="600" fill="#f8fafc">AXMainWindow → Sidebar AXOutline</text>
+    <text x="24" y="93" class="mono" font-size="9.5" fill="#93c5fd">id: sidebar.conversation.c_&lt;16hex&gt;</text>
+    <text x="24" y="109" class="mono" font-size="9.5" fill="#cbd5e1">AXDescription · AXSelected == true</text>
+    <text x="24" y="126" class="sans" font-size="10" fill="#94a3b8">Scoped to sidebar only; skips chat pane</text>
+
+    <!-- Box 2: URL Scheme -->
+    <rect x="14" y="152" width="248" height="58" rx="8" fill="#1f1b2e" stroke="#a855f7" stroke-opacity="0.55"/>
+    <text x="24" y="171" class="sans" font-size="11.5" font-weight="600" fill="#f8fafc">Native Deep Link Handler</text>
+    <text x="24" y="188" class="mono" font-size="9.5" fill="#d8b4fe">googlegemini://conversation/&lt;id&gt;</text>
+    <text x="24" y="202" class="sans" font-size="10" fill="#94a3b8">In-place switch for off-screen threads</text>
+
+    <!-- Box 3: ChatInfo2.store -->
+    <rect x="14" y="222" width="248" height="46" rx="8" fill="#172329" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="24" y="240" class="sans" font-size="11" font-weight="600" fill="#e2e8f0">ChatInfo2.store (?immutable=1)</text>
+    <text x="24" y="256" class="mono" font-size="9.5" fill="#7dd3fc">SELECT ZROBINCONVERSATIONID (1 row)</text>
+
+    <!-- Forbidden Boundary -->
+    <rect x="14" y="278" width="248" height="44" rx="8" fill="#2a1518" stroke="#f87171" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+    <text x="24" y="297" class="sans" font-size="10.5" font-weight="700" fill="#fca5a5">✕ Never Accessed</text>
+    <text x="24" y="313" class="sans" font-size="9.5" fill="#fecaca">Chat body · Encrypted blobs · Keychain · Cookies</text>
+  </g>
+
+  <!-- COLUMN 2: GeminiFolders Companion -->
+  <g transform="translate(342, 58)">
+    <rect width="296" height="334" rx="12" fill="#161b22" stroke="#3b82f6" stroke-opacity="0.6"/>
+    <text x="16" y="26" class="sans" font-size="13" font-weight="700" fill="#f8fafc">GeminiFolders Companion</text>
+    <text x="16" y="42" class="mono" font-size="10" fill="#64748b">Standalone LSUIElement · Unpatched Host</text>
+
+    <!-- HotKey -->
+    <rect x="14" y="56" width="268" height="58" rx="8" fill="#1e2433" stroke="#475569"/>
+    <text x="24" y="75" class="sans" font-size="11.5" font-weight="600" fill="#f8fafc">HotKeyController (Carbon API)</text>
+    <text x="24" y="92" class="sans" font-size="10" fill="#cbd5e1">Mounts ⌃⌥F only when Gemini is frontmost</text>
+    <text x="24" y="106" class="sans" font-size="9.5" fill="#94a3b8">No Input Monitoring permission needed</text>
+
+    <!-- HUD + PrefixMatcher -->
+    <rect x="14" y="126" width="268" height="84" rx="8" fill="#1d283a" stroke="#60a5fa" stroke-opacity="0.55"/>
+    <text x="24" y="145" class="sans" font-size="11.5" font-weight="600" fill="#93c5fd">HUDPanel + PrefixMatcher</text>
+    <text x="24" y="163" class="sans" font-size="10" fill="#e2e8f0">1. Captures active chat_id &amp; AXDescription</text>
+    <text x="24" y="179" class="sans" font-size="10" fill="#e2e8f0">2. Auto-selects folder via match_prefix</text>
+    <text x="24" y="195" class="sans" font-size="10" fill="#fbbf24">3. Guards Mini Chat &amp; collapsed sidebar</text>
+
+    <!-- Dual-Channel Opener -->
+    <rect x="14" y="222" width="268" height="100" rx="8" fill="#1d1b2f" stroke="#c084fc" stroke-opacity="0.55"/>
+    <text x="24" y="241" class="sans" font-size="11.5" font-weight="600" fill="#e9d5ff">ConversationOpener (Dual-Channel)</text>
+    <text x="24" y="260" class="sans" font-size="10" fill="#93c5fd">Channel 1 · Visible in Sidebar:</text>
+    <text x="34" y="275" class="sans" font-size="9.5" fill="#cbd5e1">AXPress + verify AXSelected (handles -25200)</text>
+    <text x="24" y="294" class="sans" font-size="10" fill="#d8b4fe">Channel 2 · Off-screen / Collapsed:</text>
+    <text x="34" y="309" class="sans" font-size="9.5" fill="#cbd5e1">Deep Link chat_id → fallback robin_id</text>
+  </g>
+
+  <!-- COLUMN 3: Local SQLite Store -->
+  <g transform="translate(680, 58)">
+    <rect width="256" height="334" rx="12" fill="#161b22" stroke="#10b981" stroke-opacity="0.55"/>
+    <text x="16" y="26" class="sans" font-size="13" font-weight="700" fill="#6ee7b7">Local Storage (SQLite)</text>
+    <text x="16" y="42" class="mono" font-size="9.5" fill="#64748b">~/Library/Application Support/…</text>
+
+    <rect x="14" y="56" width="228" height="62" rx="8" fill="#122620" stroke="#10b981" stroke-opacity="0.45"/>
+    <text x="24" y="75" class="mono" font-size="11" font-weight="700" fill="#a7f3d0">profiles</text>
+    <text x="24" y="92" class="sans" font-size="10" fill="#cbd5e1">Isolated workspaces</text>
+    <text x="24" y="107" class="sans" font-size="9.5" fill="#94a3b8">(Default / Work / Personal)</text>
+
+    <rect x="14" y="130" width="228" height="78" rx="8" fill="#122620" stroke="#10b981" stroke-opacity="0.45"/>
+    <text x="24" y="149" class="mono" font-size="11" font-weight="700" fill="#a7f3d0">folders</text>
+    <text x="24" y="166" class="sans" font-size="10" fill="#cbd5e1">Multi-level tree + match_prefix</text>
+    <text x="24" y="182" class="sans" font-size="9.5" fill="#94a3b8">• Ancestor cycle guard (BEGIN IMMEDIATE)</text>
+    <text x="24" y="196" class="sans" font-size="9.5" fill="#94a3b8">• Non-destructive delete promotes children</text>
+
+    <rect x="14" y="220" width="228" height="58" rx="8" fill="#122620" stroke="#10b981" stroke-opacity="0.45"/>
+    <text x="24" y="239" class="mono" font-size="11" font-weight="700" fill="#a7f3d0">conversations</text>
+    <text x="24" y="256" class="mono" font-size="9.5" fill="#cbd5e1">chat_id + robin_id + title</text>
+    <text x="24" y="270" class="sans" font-size="9.5" fill="#94a3b8">Never auto-purges off-screen history</text>
+
+    <rect x="14" y="288" width="228" height="34" rx="8" fill="#1b2430" stroke="#475569"/>
+    <text x="128" y="309" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Portable JSON Export / Import</text>
+  </g>
+
+  <!-- Connector Arrows -->
+  <!-- AX read + AXPress -->
+  <path d="M 300 156 L 342 156" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+  <!-- Deep Link open (Channel 2) -->
+  <path d="M 342 304 L 314 304 L 314 238 L 300 238" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <!-- Immutable SQLite lookup (on-demand read-only) -->
+  <path d="M 300 302 L 328 302 L 328 214 L 342 214" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+  <!-- Companion <-> Local SQLite -->
+  <path d="M 638 225 L 680 225" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" marker-start="url(#arrowGreen)"/>
+
+  <!-- Bottom Security Guarantee Bar -->
+  <g transform="translate(24, 412)">
+    <rect width="912" height="38" rx="9" fill="#0f1b24" stroke="#1e3a5f"/>
+    <text x="456" y="23.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#93c5fd">
+      Single Permission: Accessibility  ·  0 KB Network Traffic  ·  0 Binary Patches  ·  SIP &amp; Google Code Signature Untouched
+    </text>
+  </g>
+</svg>

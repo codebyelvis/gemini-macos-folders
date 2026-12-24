@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" role="img" aria-label="GeminiFolders macOS Sequoia HUD Preview">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#131a30"/>
+      <stop offset="100%" stop-color="#0d1729"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="30%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="76%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hudGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2433" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#151924" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="accentBtn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="hudShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.58"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- Ambient Sequoia Desktop Backdrop -->
+  <rect width="920" height="580" rx="18" fill="url(#bgGrad)"/>
+  <rect width="920" height="580" rx="18" fill="url(#glowBlue)"/>
+  <rect width="920" height="580" rx="18" fill="url(#glowViolet)"/>
+
+  <!-- Subtle Blurred Gemini.app Native Window Behind HUD -->
+  <g opacity="0.34">
+    <rect x="44" y="34" width="832" height="512" rx="14" fill="#111622" stroke="#ffffff" stroke-opacity="0.14"/>
+    <rect x="44" y="34" width="190" height="512" rx="14" fill="#0d111b"/>
+    <circle cx="68" cy="56" r="5.5" fill="#ff5f57"/>
+    <circle cx="86" cy="56" r="5.5" fill="#febc2e"/>
+    <circle cx="104" cy="56" r="5.5" fill="#28c840"/>
+    <text x="68" y="96" class="sans" font-size="12" fill="#94a3b8" font-weight="600">Gemini.app</text>
+    <rect x="60" y="114" width="152" height="22" rx="6" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="60" y="146" width="134" height="14" rx="4" fill="#ffffff" fill-opacity="0.06"/>
+    <rect x="60" y="172" width="146" height="14" rx="4" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="60" y="198" width="120" height="14" rx="4" fill="#ffffff" fill-opacity="0.05"/>
+    <rect x="60" y="224" width="140" height="14" rx="4" fill="#ffffff" fill-opacity="0.04"/>
+    <!-- Chat area skeleton -->
+    <rect x="290" y="458" width="520" height="52" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.09"/>
+    <text x="314" y="489" class="sans" font-size="13" fill="#64748b">Ask Gemini...</text>
+  </g>
+
+  <!-- Main Floating HUD Panel (480 x 506) -->
+  <g transform="translate(220, 36)" filter="url(#hudShadow)">
+    <rect width="480" height="506" rx="15" fill="url(#hudGlass)" stroke="#ffffff" stroke-opacity="0.17" stroke-width="1"/>
+    <!-- Top Specular Rim -->
+    <line x1="16" y1="1" x2="464" y2="1" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+
+    <!-- Search Header Bar -->
+    <g transform="translate(16, 14)">
+      <circle cx="9" cy="11" r="5.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+      <line x1="13.2" y1="15.2" x2="17" y2="19" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="26" y="15.5" class="sans" font-size="14" fill="#94a3b8">Search folders or chats...</text>
+
+      <!-- Profile Pill -->
+      <rect x="330" y="0" width="52" height="22" rx="11" fill="#ffffff" fill-opacity="0.09"/>
+      <text x="356" y="14.5" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#e2e8f0">Work</text>
+
+      <!-- New Folder Icon -->
+      <g transform="translate(395, 3)" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 4.5C1 3.4 1.9 2.5 3 2.5H7.2L9 4.5H15C16.1 4.5 17 5.4 17 6.5V13.5C17 14.6 16.1 15.5 15 15.5H3C1.9 15.5 1 14.6 1 13.5V4.5Z"/>
+        <line x1="9" y1="7.5" x2="9" y2="12.5"/>
+        <line x1="6.5" y1="10" x2="11.5" y2="10"/>
+      </g>
+      <!-- Settings Gear Icon -->
+      <g transform="translate(426, 3)" fill="none" stroke="#cbd5e1" stroke-width="1.5">
+        <circle cx="8" cy="8.5" r="2.6"/>
+        <circle cx="8" cy="8.5" r="6" stroke-dasharray="2.4 2.3"/>
+      </g>
+    </g>
+
+    <line x1="0" y1="48" x2="480" y2="48" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Current Conversation Hero Card -->
+    <g transform="translate(12, 58)">
+      <rect width="456" height="58" rx="10" fill="#3b82f6" fill-opacity="0.14" stroke="#60a5fa" stroke-opacity="0.52" stroke-width="1"/>
+      <text x="14" y="20" class="sans" font-size="9.5" font-weight="700" letter-spacing="0.6" fill="#93c5fd">CURRENT CHAT</text>
+      <text x="14" y="42" class="sans" font-size="13.5" font-weight="600" fill="#f8fafc">OpenSpec: Payment Retry State Machine</text>
+
+      <!-- Primary Auto-Matched File Button -->
+      <rect x="296" y="14" width="148" height="30" rx="8" fill="url(#accentBtn)"/>
+      <text x="370" y="33" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#ffffff">⚡ Architecture  Auto ↵</text>
+    </g>
+
+    <!-- Multi-Level Folder Tree -->
+    <g transform="translate(10, 128)">
+      <!-- Folder 1: Architecture (Expanded & Suggested) -->
+      <rect x="0" y="0" width="460" height="34" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+      <path d="M14 14 L18 19 L22 14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="29" y="21" class="sans" font-size="13.5">⚡</text>
+      <text x="50" y="21.5" class="sans" font-size="13.5" font-weight="600" fill="#f8fafc">Architecture</text>
+      <rect x="140" y="8.5" width="114" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.09"/>
+      <text x="197" y="20.5" text-anchor="middle" class="mono" font-size="10" fill="#cbd5e1">OpenSpec, RFC</text>
+      <rect x="384" y="8" width="44" height="18" rx="9" fill="#3b82f6" fill-opacity="0.24"/>
+      <text x="406" y="20.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#93c5fd">File ↵</text>
+      <text x="444" y="21" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">4</text>
+
+      <!-- Chat 1.1 (Active) -->
+      <g transform="translate(0, 38)">
+        <rect x="0" y="0" width="460" height="30" rx="7" fill="#3b82f6" fill-opacity="0.20"/>
+        <circle cx="42" cy="15" r="3.2" fill="#60a5fa"/>
+        <text x="54" y="19.5" class="sans" font-size="12.5" font-weight="600" fill="#ffffff">OpenSpec: Payment Retry State Machine</text>
+        <text x="444" y="19" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#60a5fa">Active</text>
+      </g>
+
+      <!-- Chat 1.2 -->
+      <g transform="translate(0, 70)">
+        <circle cx="42" cy="15" r="3" fill="#64748b"/>
+        <text x="54" y="19.5" class="sans" font-size="12.5" fill="#e2e8f0">Swift 6 Strict Concurrency Audit</text>
+      </g>
+
+      <!-- Nested Subfolder 1.3: Kernel & Metal -->
+      <g transform="translate(0, 102)">
+        <path d="M32 11 L37 15 L32 19" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="46" y="19.5" class="sans" font-size="13">💻</text>
+        <text x="67" y="19.5" class="sans" font-size="13" font-weight="500" fill="#e2e8f0">Metal &amp; Systems</text>
+        <rect x="178" y="6.5" width="84" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.08"/>
+        <text x="220" y="18.5" text-anchor="middle" class="mono" font-size="10" fill="#94a3b8">Metal, GPU</text>
+        <text x="444" y="19" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">2</text>
+      </g>
+
+      <!-- Folder 2: Research & Papers (Expanded) -->
+      <g transform="translate(0, 140)">
+        <path d="M14 14 L18 19 L22 14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="29" y="21" class="sans" font-size="13.5">🔍</text>
+        <text x="50" y="21.5" class="sans" font-size="13.5" font-weight="600" fill="#f1f5f9">Research &amp; Papers</text>
+        <rect x="180" y="8.5" width="96" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.08"/>
+        <text x="228" y="20.5" text-anchor="middle" class="mono" font-size="10" fill="#94a3b8">Paper, Bench</text>
+        <text x="444" y="21" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">5</text>
+      </g>
+
+      <!-- Chat 2.1 -->
+      <g transform="translate(0, 176)">
+        <circle cx="42" cy="15" r="3" fill="#64748b"/>
+        <text x="54" y="19.5" class="sans" font-size="12.5" fill="#e2e8f0">KV-Cache Compression Benchmark Notes</text>
+      </g>
+
+      <!-- Chat 2.2 (Off-screen historical thread) -->
+      <g transform="translate(0, 206)">
+        <circle cx="42" cy="15" r="3" fill="#64748b"/>
+        <text x="54" y="19.5" class="sans" font-size="12.5" fill="#e2e8f0">SQLite WAL Immutable Read Semantics</text>
+        <rect x="372" y="6.5" width="72" height="17" rx="8.5" fill="#8b5cf6" fill-opacity="0.22"/>
+        <text x="408" y="18.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#c4b5fd">Deep Link</text>
+      </g>
+
+      <!-- Folder 3: Writing & Notes (Collapsed) -->
+      <g transform="translate(0, 244)">
+        <path d="M16 11 L21 15 L16 19" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="29" y="19.5" class="sans" font-size="13.5">📚</text>
+        <text x="50" y="19.5" class="sans" font-size="13.5" font-weight="600" fill="#f1f5f9">Reading &amp; Drafts</text>
+        <rect x="172" y="6.5" width="94" height="17" rx="8.5" fill="#ffffff" fill-opacity="0.08"/>
+        <text x="219" y="18.5" text-anchor="middle" class="mono" font-size="10" fill="#94a3b8">Book, Draft</text>
+        <text x="444" y="19" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">3</text>
+      </g>
+
+      <!-- Folder 4: Product Ideas (Collapsed) -->
+      <g transform="translate(0, 280)">
+        <path d="M16 11 L21 15 L16 19" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="29" y="19.5" class="sans" font-size="13.5">🚀</text>
+        <text x="50" y="19.5" class="sans" font-size="13.5" font-weight="600" fill="#f1f5f9">Side Projects</text>
+        <text x="444" y="19" text-anchor="end" class="sans" font-size="11.5" fill="#94a3b8">6</text>
+      </g>
+    </g>
+
+    <!-- Footer Shortcut Hints -->
+    <line x1="0" y1="472" x2="480" y2="472" stroke="#ffffff" stroke-opacity="0.1"/>
+    <g transform="translate(16, 493)" class="sans" font-size="11" fill="#94a3b8">
+      <text x="0" y="0">↵ File / Open</text>
+      <text x="86" y="0">↑↓ Navigate</text>
+      <text x="164" y="0">⌘N Folder</text>
+      <text x="236" y="0">⌘R Rename</text>
+      <text x="448" y="0" text-anchor="end" fill="#cbd5e1">⌃⌥F / Esc</text>
+    </g>
+  </g>
+
+  <!-- Left Annotation Pills -->
+  <g transform="translate(24, 108)">
+    <rect width="174" height="54" rx="10" fill="#0f172a" fill-opacity="0.88" stroke="#60a5fa" stroke-opacity="0.45"/>
+    <text x="14" y="23" class="mono" font-size="11" font-weight="700" fill="#60a5fa">⌃⌥F  →  ↵</text>
+    <text x="14" y="41" class="sans" font-size="11.5" fill="#cbd5e1">2-keystroke auto-filing</text>
+    <line x1="174" y1="27" x2="206" y2="27" stroke="#60a5fa" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+  </g>
+
+  <g transform="translate(24, 336)">
+    <rect width="174" height="54" rx="10" fill="#0f172a" fill-opacity="0.88" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="14" y="23" class="sans" font-size="11.5" font-weight="700" fill="#34d399">100% Local · 0 KB Net</text>
+    <text x="14" y="41" class="sans" font-size="11" fill="#cbd5e1">Zero binary patching</text>
+  </g>
+
+  <!-- Right Annotation Pills -->
+  <g transform="translate(722, 162)">
+    <rect width="174" height="54" rx="10" fill="#0f172a" fill-opacity="0.88" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="14" y="23" class="sans" font-size="11.5" font-weight="700" fill="#c4b5fd">Prefix Auto-Route</text>
+    <text x="14" y="41" class="sans" font-size="11" fill="#cbd5e1">Pre-selects folder by title</text>
+    <line x1="-22" y1="27" x2="0" y2="27" stroke="#a78bfa" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+  </g>
+
+  <g transform="translate(722, 344)">
+    <rect width="174" height="62" rx="10" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="14" y="22" class="sans" font-size="11.5" font-weight="700" fill="#7dd3fc">Dual-Channel Open</text>
+    <text x="14" y="39" class="sans" font-size="10.5" fill="#cbd5e1">Visible: AXPress in-place</text>
+    <text x="14" y="53" class="sans" font-size="10.5" fill="#cbd5e1">Historical: Deep Link</text>
+    <line x1="-22" y1="27" x2="0" y2="27" stroke="#38bdf8" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+  </g>
+</svg>
