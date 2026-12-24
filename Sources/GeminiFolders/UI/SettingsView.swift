@@ -94,6 +94,7 @@ final class SettingsViewModel {
 struct SettingsView: View {
     @Bindable var viewModel: HUDViewModel
     @Bindable var settings: SettingsViewModel
+    let onOpenHUD: () -> Void
     let onProfilesChanged: () -> Void
 
     var body: some View {
@@ -106,7 +107,10 @@ struct SettingsView: View {
                     if !settings.isTrusted {
                         Button("Request Prompt") { settings.requestAccessibility() }
                         Button("Open Settings") { settings.openAccessibilitySettings() }.buttonStyle(.borderedProminent)
-                    } else { Button("Refresh") { settings.refresh() } }
+                    } else {
+                        Button("Open HUD") { onOpenHUD() }.buttonStyle(.borderedProminent)
+                        Button("Refresh") { settings.refresh() }
+                    }
                 }
                 HStack {
                     Label(settings.geminiRunning ? "Gemini.app Running" : "Gemini.app Not Detected", systemImage: settings.geminiRunning ? "circle.fill" : "circle")

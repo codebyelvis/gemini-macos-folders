@@ -8,6 +8,7 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
     private let onResignKeyCallback: @MainActor () -> Void
     private let onKeyDownCallback: @MainActor (NSEvent) -> Bool
     private var keyMonitor: Any?
+    private var ignoreResignUntil: Date = .distantPast
 
     public init<Content: View>(
         rootView: Content,
@@ -16,12 +17,12 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
     ) {
         self.onResignKeyCallback = onResignKey
         self.onKeyDownCallback = onKeyDown
-        super.init(contentRect: NSRect(origin: .zero, size: Self.defaultSize), styleMask: [.nonactivatingPanel, .borderless], backing: .buffered, defer: false)
+        super.init(contentRect: NSRect(origin: .zero, size: Self.defaultSize), styleMask: [.borderless], backing: .buffered, defer: false)
 
         delegate = self
         isFloatingPanel = true
         level = .floating
-        collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .transient]
+        collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         isMovableByWindowBackground = true
         hidesOnDeactivate = false
         isOpaque = false
@@ -29,14 +30,14 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
         hasShadow = true
 
         let glass = NSVisualEffectView(frame: NSRect(origin: .zero, size: Self.defaultSize))
-        glass.material = .hudWindow
+        glass.material = .popover
         glass.blendingMode = .behindWindow
         glass.state = .active
         glass.wantsLayer = true
         glass.layer?.cornerRadius = 14
         glass.layer?.masksToBounds = true
         glass.layer?.borderWidth = 1
-        glass.layer?.borderColor = NSColor.white.withAlphaComponent(0.14).cgColor
+        glass.layer?.borderColor = NSColor.labelColor.withAlphaComponent(0.14).cgColor
 
         let hosting = NSHostingView(rootView: rootView)
         hosting.translatesAutoresizingMaskIntoConstraints = false
@@ -54,6 +55,7 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
     public override var canBecomeMain: Bool { false }
 
     public func showAsKeyPanel() {
+        ignoreResignUntil = Date().addingTimeInterval(0.30)
         if keyMonitor == nil {
             keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
                 guard let self, self.isVisible, self.isKeyWindow else { return event }
@@ -61,8 +63,9 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
                 return MainActor.assumeIsolated { self.onKeyDownCallback(event) } ? nil : event
             }
         }
-        makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+        orderFrontRegardless()
+        makeKeyAndOrderFront(nil)
     }
 
     public override func orderOut(_ sender: Any?) {
@@ -70,7 +73,10 @@ public final class HUDPanel: NSPanel, NSWindowDelegate {
         super.orderOut(sender)
     }
 
-    public func windowDidResignKey(_ notification: Notification) { onResignKeyCallback() }
+    public func windowDidResignKey(_ notification: Notification) {
+        guard Date() >= ignoreResignUntil else { return }
+        onResignKeyCallback()
+    }
 
     public static func computeFrame(mainWindowFrame: CGRect?, panelSize: CGSize, screens: [CGRect], fallbackMouseLocation: CGPoint?) -> CGRect {
         let targetScreen: CGRect

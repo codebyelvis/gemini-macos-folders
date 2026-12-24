@@ -33,6 +33,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [weak self] _ in MainActor.assumeIsolated { self?.syncHotKeyMountState() } }
         syncHotKeyMountState()
+        if !axClient.isAccessibilityTrusted() {
+            DispatchQueue.main.async { [weak self] in self?.openSettings() }
+        }
+    }
+
+    public func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !axClient.isAccessibilityTrusted() { openSettings() } else { showHUD() }
+        return true
     }
 
     public func applicationWillTerminate(_ notification: Notification) {
@@ -146,7 +154,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.rebuildStatusMenu()
         }
         settingsViewModel = svm
-        let hosting = NSHostingController(rootView: SettingsView(viewModel: hudViewModel, settings: svm) { [weak self] in
+        let hosting = NSHostingController(rootView: SettingsView(viewModel: hudViewModel, settings: svm, onOpenHUD: { [weak self] in
+            self?.settingsWindow?.orderOut(nil)
+            self?.showHUD()
+        }) { [weak self] in
             self?.rebuildStatusMenu()
         })
         let window = NSWindow(contentViewController: hosting)
